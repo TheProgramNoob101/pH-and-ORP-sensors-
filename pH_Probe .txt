@@ -1,0 +1,22 @@
+const int PHprobe = A0; // Analog input pin connect to Phidgets adapter
+
+void setup() {
+  Serial.begin(9600); //Initialize serial communication
+}
+
+void loop() {
+  int sensorValue = analogRead(PHprobe); //Raw sensor value
+
+  float voltage = float(sensorValue) * (5.0 / 1024.0); //Convert to voltage
+    float temperature = 25 ; // Get the temperature 
+  //float pH = ((0.0178 * voltage * 0.9) - 1.889); //This is the pH suggested formula  
+  float pH = 7 - (2.5 - voltage) / (0.257179 + 0.000941468 * temperature); // Apply the formula using voltage and temperature
+
+  //Report the values out below
+  Serial.print("Sensor Value: ");
+  Serial.println(sensorValue);
+  Serial.print("pH: ");
+  Serial.println(pH);
+
+  delay(1000); //This means to wait 1000 milliseconds before next reading.  Then the cycle repeats itself.
+}
